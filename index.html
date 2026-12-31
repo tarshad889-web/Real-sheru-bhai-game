@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Sheru Bhai Life Simulator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#172331;color:white;font-family:Arial,sans-serif;overflow:hidden}
+#game{height:100vh;position:relative;overflow:hidden;background:linear-gradient(#62b6e9 0 55%,#638b48 55%)}
+#sun{position:absolute;right:12%;top:8%;width:55px;height:55px;background:#ffe58a;border-radius:50%}
+.city{position:absolute;bottom:35%;width:100%;height:30%;display:flex;align-items:end;justify-content:space-around}
+.building{width:19%;height:75%;background:#596b7b;border:3px solid #344454;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center}
+.building:nth-child(even){height:95%;background:#79838d}
+.road{position:absolute;bottom:0;height:35%;width:100%;background:#30363b;border-top:8px solid #777}
+.line{position:absolute;top:50%;width:100%;border-top:4px dashed #eee}
+#player{position:absolute;bottom:25%;left:45%;font-size:55px;z-index:4}
+#car{position:absolute;bottom:9%;left:20%;font-size:48px}
+#hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;z-index:5}
+.panel{background:#101923d9;padding:10px;border-radius:10px;font-size:13px}
+#mission{position:absolute;top:75px;left:12px;z-index:5}
+#controls{position:absolute;bottom:15px;left:12px;right:12px;display:flex;justify-content:space-between;z-index:6}
+button{background:#172331e8;color:white;border:1px solid #9eb5c8;border-radius:10px;padding:12px;font-weight:bold}
+#message{position:absolute;bottom:90px;left:12px;right:12px;text-align:center;background:#101923d9;padding:10px;border-radius:10px}
+</style>
+</head>
+<body>
+<div id="game">
+<div id="sun"></div>
+<div class="city">
+<div class="building">MOTEL</div>
+<div class="building">MARKET</div>
+<div class="building">GARAGE</div>
+<div class="building">SHOP</div>
+</div>
+<div class="road"><div class="line"></div></div>
+<div id="car">🚙</div>
+<div id="player">🧍</div>
+<div id="hud">
+<div class="panel"><b>SHERU BHAI</b><br>Money: $250</div>
+<div class="panel" id="clock">Day | 08:00</div>
+</div>
+<div id="mission" class="panel">MISSION 1<br>Explore Sheru City</div>
+<div id="message">Welcome to Sheru City!</div>
+<div id="controls">
+<button onclick="move(-1)">◀</button>
+<button onclick="interact()">ACTION</button>
+<button onclick="move(1)">▶</button>
+</div>
+</div>
+<script>
+let position=45;
+function move(direction){
+position=Math.max(3,Math.min(90,position+direction*5));
+document.getElementById('player').style.left=position+'%';
+document.getElementById('message').innerText='Sheru is exploring the city!';
+}
+function interact(){
+document.getElementById('message').innerText='Sheru: Assalam-o-Alaikum! Welcome to Sheru City.';
+}
+let hour=8;
+setInterval(()=>{
+hour=(hour+1)%24;
+document.getElementById('clock').innerText=
+(hour<12?'Day':'Night')+' | '+String(hour).padStart(2,'0')+':00';
+document.getElementById('sun').style.display=hour>=19||hour<6?'none':'block';
+document.getElementById('game').style.background=
+hour>=19||hour<6?'linear-gradient(#101c3a 0 55%,#253b32 55%)':'linear-gradient(#62b6e9 0 55%,#638b48 55%)';
+},5000);
+</script>
+</body>
+</html>
+
